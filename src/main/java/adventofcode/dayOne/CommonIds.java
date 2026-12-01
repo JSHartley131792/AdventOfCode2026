@@ -11,8 +11,8 @@ public class CommonIds {
 
     }
 
-    public List<Integer> getThreeMostCommonIntegers(List<Integer> inputList) {
-        Map<Integer, Long> counts = inputList
+    public List<String> getThreeMostCommonIntegers(List<String> inputList) {
+        Map<String, Long> counts = inputList
             .stream()
             .collect(Collectors.groupingBy(
                 Function.identity(), 
@@ -20,5 +20,11 @@ public class CommonIds {
                 Collectors.counting())
             );
         return List.copyOf(counts.keySet()).subList(0, 3);
+    }
+
+    public Integer calculate(List<String> mostCommon) {
+        return mostCommon.stream()
+            .map(Integer::parseInt)
+            .reduce(1, (a, b) -> a * b);
     }
 }

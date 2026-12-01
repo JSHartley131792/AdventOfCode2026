@@ -17,17 +17,24 @@ public class CommonIdsTest {
 
     @Test 
     public void canReturnListofThreeFromThree() {
-        List<Integer> result = ids.getThreeMostCommonIntegers(List.of(1, 2, 3));
-        List<Integer> expected = List.of(1, 2, 3);
+        List<String> result = ids.getThreeMostCommonIntegers(List.of("1", "2", "3"));
+        List<String> expected = List.of("1", "2", "3");
         assertEquals(expected, result);
     }
     
     @Test 
     public void canReturnListofThree() {
-        List<Integer> input = List.of(1, 1, 2, 2, 3, 3, 4);
-        List<Integer> result = ids.getThreeMostCommonIntegers(input);
-        List<Integer> expected = List.of(1, 2, 3);
+        List<String> input = List.of("1", "1", "2", "2", "3", "3", "4");
+        List<String> result = ids.getThreeMostCommonIntegers(input);
+        List<String> expected = List.of("1", "2", "3");
         assertEquals(expected, result);
+    }
+
+    @Test 
+    public void canCalculateTotalFromStrings() {
+        List<String> input = List.of("1", "2", "3");
+        Integer result = ids.calculate(input);
+        assertEquals(6, result);
     }
 
 }
