@@ -32,4 +32,8 @@ public class CommonIds {
             .map(Integer::parseInt)
             .reduce(1, (a, b) -> a * b);
     }
+
+    public Integer result(List<String> input) {
+        return calculate(getThreeMostCommonIntegers(input));
+    }
 }
