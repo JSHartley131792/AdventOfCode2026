@@ -1,5 +1,6 @@
 package adventofcode.dayOne;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -19,7 +20,11 @@ public class CommonIds {
                 TreeMap::new, 
                 Collectors.counting())
             );
-        return List.copyOf(counts.keySet()).subList(0, 3);
+        return counts.entrySet().stream()
+            .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+            .limit(3)
+            .map(Map.Entry::getKey)
+            .toList(); 
     }
 
     public Integer calculate(List<String> mostCommon) {
