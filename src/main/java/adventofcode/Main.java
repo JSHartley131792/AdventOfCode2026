@@ -17,5 +17,7 @@ public class Main {
         CommonIds ids = new CommonIds();
         System.out.println("The result for part one is: ");
         System.out.println(ids.result(input));
+        System.out.println("The result for part two is: ");
+        System.out.println(ids.resultPartTwo(input));
     }
 }

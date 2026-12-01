@@ -27,6 +27,21 @@ public class CommonIds {
             .toList(); 
     }
 
+    public List<String> getThreeLeastCommonIntegers(List<String> inputList) {
+        Map<String, Long> counts = inputList
+            .stream()
+            .collect(Collectors.groupingBy(
+                Function.identity(), 
+                TreeMap::new, 
+                Collectors.counting())
+            );
+        return counts.entrySet().stream()
+            .sorted(Map.Entry.comparingByValue())
+            .limit(3)
+            .map(Map.Entry::getKey)
+            .toList(); 
+    }
+
     public Integer calculate(List<String> mostCommon) {
         return mostCommon.stream()
             .map(Integer::parseInt)
@@ -35,5 +50,9 @@ public class CommonIds {
 
     public Integer result(List<String> input) {
         return calculate(getThreeMostCommonIntegers(input));
+    }
+    
+    public Integer resultPartTwo(List<String> input) {
+        return calculate(getThreeLeastCommonIntegers(input));
     }
 }

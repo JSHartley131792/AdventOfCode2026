@@ -46,5 +46,12 @@ public class CommonIdsTest {
         Integer result = ids.calculate(input);
         assertEquals(6, result);
     }
-
+ 
+    @Test 
+    public void canReturnListofThreeLeastCommon() {
+        List<String> input = List.of("1", "1", "2", "2", "3", "3", "4", "5", "6");
+        List<String> result = ids.getThreeLeastCommonIntegers(input);
+        List<String> expected = List.of("4", "5", "6");
+        assertEquals(expected, result);
+    }
 }
