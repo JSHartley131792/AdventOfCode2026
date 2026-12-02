@@ -21,4 +21,19 @@ public class FileReader {
         }
         return lines;
     }
+
+    public String readFileIntoString(String folderStructure, String fileName) {
+        String outputString = "";
+        File inputFile = new File(folderStructure + fileName + ".txt");
+        try (Scanner myReader = new Scanner(inputFile)) {
+            while (myReader.hasNextLine()) {
+                String data = myReader.nextLine();
+                outputString += data;
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+        return outputString;
+    }
 }
