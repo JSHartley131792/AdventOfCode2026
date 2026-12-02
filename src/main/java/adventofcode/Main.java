@@ -3,12 +3,14 @@ package adventofcode;
 import java.util.List;
 
 import adventofcode.dayOne.CommonIds;
+import adventofcode.dayTwo.RobotColours;
 import adventofcode.util.FileReader;
 
 public class Main {
     static FileReader fileReader = new FileReader();
     public static void main(String[] args) {
-        dayOne();
+        // dayOne();
+        dayTwo();
     }
 
     public static void dayOne() {
@@ -19,5 +21,14 @@ public class Main {
         System.out.println(ids.result(input));
         System.out.println("The result for part two is: ");
         System.out.println(ids.resultPartTwo(input));
+    }
+    
+    public static void dayTwo() {
+        String input = fileReader.readFileIntoString("src/main/resources/dayTwo/", "input");
+        RobotColours robotColours = new RobotColours(0, 0);
+        System.out.println("The result for part one is: ");
+        System.out.println((robotColours.travelAlongString(input)));
+        // System.out.println("The result for part two is: ");
+        // System.out.println(ids.resultPartTwo(input));
     }
 }
