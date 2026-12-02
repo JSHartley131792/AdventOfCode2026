@@ -31,7 +31,35 @@ public class RobotColoursTest {
     @Test
     public void canTravelAlongRouteOfMoreThanOne() {
         Integer result = robotColours.travelAlongString("roygbvroygbv", "oo");
-        Integer expected = 6;
+        Integer expected = 7;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canTravelAlongLongerRoute() {
+        Integer result = robotColours.travelAlongString("roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv", "obbvb");
+        Integer expected = 16;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canTravelAlongLongerRout2() {
+        Integer result = robotColours.travelAlongString("roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv", "roygbv");
+        Integer expected = 11;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canTravelAlongLongerRoute3() {
+        Integer result = robotColours.travelAlongString("roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv", "vbgyor");
+        Integer expected = 30;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canTravelAlongLongerRoute4() {
+        Integer result = robotColours.travelAlongString("roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv", "vvvvvv");
+        Integer expected = 35;
         assertEquals(expected, result);
     }
 }

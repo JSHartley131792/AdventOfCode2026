@@ -13,8 +13,11 @@ public class RobotColours {
         char[] chars = route.toCharArray();
         for (char character : chars) {
             Integer charIndex = path.indexOf(character);
+            if (currentIndex >= charIndex) {
+                charIndex = path.indexOf(character, charIndex + 1);
+            }
+            path = path.substring(charIndex);
             travelledDistance += charIndex;
-            path = path.substring(charIndex+1);
         }
         return travelledDistance;
     }
