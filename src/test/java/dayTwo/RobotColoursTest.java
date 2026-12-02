@@ -27,4 +27,11 @@ public class RobotColoursTest {
         Integer expected = 1;
         assertEquals(expected, result);
     }
+    
+    @Test
+    public void canTravelAlongRouteOfMoreThanOne() {
+        Integer result = robotColours.travelAlongString("roygbvroygbv", "oo");
+        Integer expected = 6;
+        assertEquals(expected, result);
+    }
 }
