@@ -20,4 +20,11 @@ public class RobotColoursTest {
         Integer expected = 0;
         assertEquals(expected, result);
     }
+
+    @Test
+    public void canTravelAlongToNextLetter() {
+        Integer result = robotColours.travelAlongString("roygbv", "o");
+        Integer expected = 1;
+        assertEquals(expected, result);
+    }
 }

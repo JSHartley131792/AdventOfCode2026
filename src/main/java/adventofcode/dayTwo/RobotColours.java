@@ -10,6 +10,7 @@ public class RobotColours {
     }
 
     public Integer travelAlongString(String path, String route) {
+        travelledDistance = path.indexOf(route);
         return travelledDistance;
     }
 }
