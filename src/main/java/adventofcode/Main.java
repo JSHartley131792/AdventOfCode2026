@@ -28,7 +28,7 @@ public class Main {
         RobotColours robotColours = new RobotColours(0, 0);
         System.out.println("The result for part one is: ");
         System.out.println((robotColours.travelAlongString(input)));
-        // System.out.println("The result for part two is: ");
-        // System.out.println(ids.resultPartTwo(input));
+        System.out.println("The result for part two is: ");
+        System.out.println(robotColours.findLongestRoute(input));
     }
 }

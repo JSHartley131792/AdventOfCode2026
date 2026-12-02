@@ -62,4 +62,46 @@ public class RobotColoursTest {
         Integer expected = 35;
         assertEquals(expected, result);
     }
+    
+    @Test
+    public void canFindLongestDistanceToTravel() {
+        Integer result = robotColours.findLongestRoute("rybryb");
+        Integer expected = 32;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canFindLongestDistanceToTravel2() {
+        Integer result = robotColours.findLongestRoute("vrvbvg");
+        Integer expected = 33;
+        assertEquals(expected, result);
+    }
+   
+    @Test
+    public void canFindLongestDistanceToTravel3() {
+        Integer result = robotColours.findLongestRoute("groovyyoyo");
+        Integer expected = 55;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canFindLongestDistanceToTravel4() {
+        Integer result = robotColours.findLongestRoute("roygbvroygbvroygbv");
+        Integer expected = 103;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canFindLongestDistanceToTravel5() {
+        Integer result = robotColours.findLongestRoute("bvybrrybo");
+        Integer expected = 49;
+        assertEquals(expected, result);
+    }
+    
+    @Test
+    public void canFindLongestDistanceToTravel6() {
+        Integer result = robotColours.findLongestRoute("oyoyryrrboory");
+        Integer expected = (4*6)+4+4+(3*6)+5+(3*6);
+        assertEquals(expected, result);
+    }
 }
