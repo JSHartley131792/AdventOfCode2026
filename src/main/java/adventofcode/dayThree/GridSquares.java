@@ -1,6 +1,7 @@
 package adventofcode.dayThree;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class GridSquares {
@@ -42,8 +43,36 @@ public class GridSquares {
         return coords.x == coords2.x && coords.y == coords2.y;
     }
 
+    public Integer getEuclideanDistSquared(Coordinates c1, Coordinates c2) {
+        Integer dx = (c1.x - c2.x);
+        Integer dy = (c1.y - c2.y);
+        return (dx * dx) + (dy * dy);
+    }
+
+    public boolean isSquareOfCoords(Coordinates c1, Coordinates c2, Coordinates c3, Coordinates c4) {
+        List<Integer> distances = new ArrayList<>();
+        
+        distances.add(getEuclideanDistSquared(c1, c2));
+        distances.add(getEuclideanDistSquared(c1, c3));
+        distances.add(getEuclideanDistSquared(c2, c4));
+        distances.add(getEuclideanDistSquared(c3, c4));
+        distances.add(getEuclideanDistSquared(c1, c4));
+        distances.add(getEuclideanDistSquared(c2, c3));
+        Collections.sort(distances);
+
+        Integer dist1 = distances.get(0);
+        Integer dist2 = distances.get(1);
+        Integer dist3 = distances.get(2);
+        Integer dist4 = distances.get(3);
+        Integer dist5 = distances.get(4);
+        Integer dist6 = distances.get(5);
+        // check adjacents, diagnoal and right angle
+        return dist1 == dist2 && dist1 == dist3 && dist1 == dist4 && dist5 == dist6
+                && dist6 == 2 * dist1;
+    }
+
     public Integer findNumberOfSquares() {
-        List<Coordinates> oppositeCorners = new ArrayList<>();
+        List<Coordinates> corners = new ArrayList<>();
         Integer numberOfSquares = 0;
         for (Coordinates coordinates : markedCoords) {
             List<Coordinates> sameRow = new ArrayList<>();
@@ -63,13 +92,13 @@ public class GridSquares {
             for (Coordinates rowCoords : sameRow) {
                 for (Coordinates colCoords : sameColumn) {
                     Coordinates suggestedCoordinates = new Coordinates(colCoords.x, rowCoords.y);
-                    if (isInGrid(suggestedCoordinates, markedCoords) && (suggestedCoordinates.x - coordinates.x == suggestedCoordinates.y - coordinates.y)) {
-                        oppositeCorners.add(suggestedCoordinates);
+                    if(isSquareOfCoords(coordinates, rowCoords, colCoords, suggestedCoordinates) && isInGrid(suggestedCoordinates, markedCoords)) {
+                        corners.add(suggestedCoordinates);
                     }
                 }
             }
         }
-        numberOfSquares = oppositeCorners.size() / 2;
+        numberOfSquares = corners.size() / 4;
         return numberOfSquares;
     }
 
