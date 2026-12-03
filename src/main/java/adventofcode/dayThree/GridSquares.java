@@ -43,39 +43,37 @@ public class GridSquares {
     }
 
     public Integer findNumberOfSquares() {
+        List<Coordinates> oppositeCorners = new ArrayList<>();
         Integer numberOfSquares = 0;
         for (Coordinates coordinates : markedCoords) {
             List<Coordinates> sameRow = new ArrayList<>();
             List<Coordinates> sameColumn = new ArrayList<>();
             for (int i = 0; i < getMaxX(); i++) {
                 Coordinates potentialSameRow = new Coordinates(coordinates.x, i);
-                Coordinates potentialSameColumn = new Coordinates(i, coordinates.y);
                 if (isInGrid(potentialSameRow, markedCoords) && !isEqualCoords(coordinates, potentialSameRow)) {
                     sameRow.add(potentialSameRow);
                 }
+            }
+            for (int i = 0; i < getMaxY(); i++) {
+                Coordinates potentialSameColumn = new Coordinates(i, coordinates.y);
                 if (isInGrid(potentialSameColumn, markedCoords) && !isEqualCoords(coordinates, potentialSameColumn)) {
                     sameColumn.add(potentialSameColumn);
                 }
             }
-            List<Coordinates> doubleUp = new ArrayList<>();
             for (Coordinates rowCoords : sameRow) {
                 for (Coordinates colCoords : sameColumn) {
                     Coordinates suggestedCoordinates = new Coordinates(colCoords.x, rowCoords.y);
-                    if (isInGrid(suggestedCoordinates, markedCoords) && isInGrid(suggestedCoordinates, markedCoords) && !isEqualCoords(coordinates, suggestedCoordinates)) {
-                        doubleUp.add(suggestedCoordinates);
-                    }
-                    if (doubleUp.size() > 0) {
-                        // account for the original match
-                        numberOfSquares += doubleUp.size();
+                    if (isInGrid(suggestedCoordinates, markedCoords) && (suggestedCoordinates.x - coordinates.x == suggestedCoordinates.y - coordinates.y)) {
+                        oppositeCorners.add(suggestedCoordinates);
                     }
                 }
             }
         }
-        return numberOfSquares / 4;
+        numberOfSquares = oppositeCorners.size() / 2;
+        return numberOfSquares;
     }
 
     public void fillInCoords(List<String> grid) {
-        // for (String line : grid) {
         for (int i = 0; i < grid.size(); i++) {
             String line = grid.get(i);
             char[] chars = line.toCharArray();

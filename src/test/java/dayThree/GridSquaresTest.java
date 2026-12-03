@@ -56,4 +56,92 @@ public class GridSquaresTest {
         Integer expected = 1;
         assertEquals(expected, numberOfSqaures);
     }
+    @Test 
+    public void canGetSquare2() {
+        List<String> grid = List.of(".#..#", ".....", ".....", ".#..#", ".....");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 1;
+        assertEquals(expected, numberOfSqaures);
+    }
+    @Test 
+    public void canGetSquare3() {
+        List<String> grid = List.of(".....",".....","..##.","..##.",".....");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 1;
+        assertEquals(expected, numberOfSqaures);
+    }
+
+    @Test 
+    public void canGetSquare4() {
+        List<String> grid = List.of("#.###", ".##.#", "##.##", ".#.#.", ".##.#");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 1;
+        assertEquals(expected, numberOfSqaures);
+    }
+    
+    @Test 
+    public void canGetMultpleSquares() {
+        List<String> grid = List.of("#..#", ".##.", ".##.", "#..#");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 2;
+        assertEquals(expected, numberOfSqaures);
+    }
+    
+    @Test 
+    public void canGetMultpleSquares2() {
+        List<String> grid = List.of("#...#", ".....", "..#.#", ".....", "#.#.#");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 2;
+        assertEquals(expected, numberOfSqaures);
+    }
+    
+    @Test 
+    public void canGetMultpleSquares3() {
+        List<String> grid = List.of("#...#..", ".......", "..#...#", ".......", "#...#..", ".......", "..#...#");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 2;
+        assertEquals(expected, numberOfSqaures);
+    }
+    
+    @Test 
+    public void canGetMultpleSquares4() {
+        List<String> grid = List.of(".##..", ".##.#", ".....", "#.##.", "..##.");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 2;
+        assertEquals(expected, numberOfSqaures);
+    }
+    
+    @Test 
+    public void canGetOverlappingSquares() {
+        List<String> grid = List.of("#.#.#", ".....", "#.#.#", ".....", "#.#.#");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 5;
+        assertEquals(expected, numberOfSqaures);
+    }
+    
+    @Test 
+    public void canGetAllSquaresInGrid() {
+        List<String> grid = List.of("#####", "#####", "#####", "#####", "#####");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
+        Integer numberOfSqaures = gridSquares.findNumberOfSquares();
+        Integer expected = 30;
+        assertEquals(expected, numberOfSqaures);
+    }
 }
