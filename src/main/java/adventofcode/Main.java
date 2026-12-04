@@ -3,6 +3,7 @@ package adventofcode;
 import java.util.List;
 
 import adventofcode.dayOne.CommonIds;
+import adventofcode.dayThree.GridSquares;
 import adventofcode.dayTwo.RobotColours;
 import adventofcode.util.FileReader;
 
@@ -10,7 +11,8 @@ public class Main {
     static FileReader fileReader = new FileReader();
     public static void main(String[] args) {
         // dayOne();
-        dayTwo();
+        // dayTwo();
+        dayThree();
     }
 
     public static void dayOne() {
@@ -30,5 +32,14 @@ public class Main {
         System.out.println((robotColours.travelAlongString(input)));
         System.out.println("The result for part two is: ");
         System.out.println(robotColours.findLongestRoute(input));
+    }
+    
+    public static void dayThree() {
+        List<String> input = fileReader.readFileIntoList("src/main/resources/dayThree/", "input");
+        GridSquares gridSquares = new GridSquares();
+        gridSquares.setGrid(input);
+        gridSquares.fillInCoords(input);
+        System.out.println("The result for part one is: ");
+        System.out.println((gridSquares.findNumberOfSquares()));
     }
 }

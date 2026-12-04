@@ -20,6 +20,9 @@ public class GridSquaresTest {
 
     @Test 
     public void canGetEmptySquare() {
+        List<String> grid = List.of("");
+        gridSquares.setGrid(grid);
+        gridSquares.fillInCoords(grid);
         Integer result = gridSquares.findNumberOfSquares();
         Integer expected = 0;
         assertEquals(expected, result);

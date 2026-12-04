@@ -1,7 +1,6 @@
 package adventofcode.dayThree;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class GridSquares {
@@ -49,57 +48,49 @@ public class GridSquares {
         return (dx * dx) + (dy * dy);
     }
 
-    public boolean isSquareOfCoords(Coordinates c1, Coordinates c2, Coordinates c3, Coordinates c4) {
-        List<Integer> distances = new ArrayList<>();
-        
-        distances.add(getEuclideanDistSquared(c1, c2));
-        distances.add(getEuclideanDistSquared(c1, c3));
-        distances.add(getEuclideanDistSquared(c2, c4));
-        distances.add(getEuclideanDistSquared(c3, c4));
-        distances.add(getEuclideanDistSquared(c1, c4));
-        distances.add(getEuclideanDistSquared(c2, c3));
-        Collections.sort(distances);
-
-        Integer dist1 = distances.get(0);
-        Integer dist2 = distances.get(1);
-        Integer dist3 = distances.get(2);
-        Integer dist4 = distances.get(3);
-        Integer dist5 = distances.get(4);
-        Integer dist6 = distances.get(5);
-        // check adjacents, diagnoal and right angle
-        return dist1 == dist2 && dist1 == dist3 && dist1 == dist4 && dist5 == dist6
-                && dist6 == 2 * dist1;
+    private boolean isCorner(final Integer x, final Integer y) {
+        return x < wholeGrid.get(0).length() 
+            && y < wholeGrid.size() 
+            && wholeGrid.get(y).charAt(x) == '#';
     }
 
+    // public boolean isSquareOfCoords(Coordinates c1, Coordinates c2, Coordinates c3, Coordinates c4) {
+    //     List<Integer> distances = new ArrayList<>();
+        
+    //     distances.add(getEuclideanDistSquared(c1, c2));
+    //     distances.add(getEuclideanDistSquared(c1, c3));
+    //     distances.add(getEuclideanDistSquared(c2, c4));
+    //     distances.add(getEuclideanDistSquared(c3, c4));
+    //     distances.add(getEuclideanDistSquared(c1, c4));
+    //     distances.add(getEuclideanDistSquared(c2, c3));
+    //     Collections.sort(distances);
+
+    //     Integer dist1 = distances.get(0);
+    //     Integer dist2 = distances.get(1);
+    //     Integer dist3 = distances.get(2);
+    //     Integer dist4 = distances.get(3);
+    //     Integer dist5 = distances.get(4);
+    //     Integer dist6 = distances.get(5);
+    //     // check adjacents, diagnoal and right angle
+    //     return dist1 == dist2 && dist1 == dist3 && dist1 == dist4 && dist5 == dist6
+    //             && dist6 == 2 * dist1 && dist1 > 0;
+    // }
+
     public Integer findNumberOfSquares() {
-        List<Coordinates> corners = new ArrayList<>();
-        Integer numberOfSquares = 0;
-        for (Coordinates coordinates : markedCoords) {
-            List<Coordinates> sameRow = new ArrayList<>();
-            List<Coordinates> sameColumn = new ArrayList<>();
-            for (int i = 0; i < getMaxX(); i++) {
-                Coordinates potentialSameRow = new Coordinates(coordinates.x, i);
-                if (isInGrid(potentialSameRow, markedCoords) && !isEqualCoords(coordinates, potentialSameRow)) {
-                    sameRow.add(potentialSameRow);
-                }
-            }
-            for (int i = 0; i < getMaxY(); i++) {
-                Coordinates potentialSameColumn = new Coordinates(i, coordinates.y);
-                if (isInGrid(potentialSameColumn, markedCoords) && !isEqualCoords(coordinates, potentialSameColumn)) {
-                    sameColumn.add(potentialSameColumn);
-                }
-            }
-            for (Coordinates rowCoords : sameRow) {
-                for (Coordinates colCoords : sameColumn) {
-                    Coordinates suggestedCoordinates = new Coordinates(colCoords.x, rowCoords.y);
-                    if(isSquareOfCoords(coordinates, rowCoords, colCoords, suggestedCoordinates) && isInGrid(suggestedCoordinates, markedCoords)) {
-                        corners.add(suggestedCoordinates);
+        int total = 0;
+        for (int y = 0; y < wholeGrid.size(); y++) {
+            for (int x = 0; x < wholeGrid.get(0).length(); x++) {
+                if (isCorner(x, y)) {
+                    for (int x2 = x + 1; x2 < wholeGrid.get(0).length(); x2++) {
+                        if (isCorner(x2, y) && isCorner(x, y + (x2 - x))
+                                && isCorner(x2, y + (x2 - x))) {
+                            total++;
+                        }
                     }
                 }
             }
         }
-        numberOfSquares = corners.size() / 4;
-        return numberOfSquares;
+        return total;
     }
 
     public void fillInCoords(List<String> grid) {
